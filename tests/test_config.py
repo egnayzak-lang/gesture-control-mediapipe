@@ -1,6 +1,13 @@
+import sys
+from pathlib import Path
+
 import pytest
 
 from gesture_control.config import Config
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 def test_defaults_are_available_without_a_file():
@@ -33,3 +40,11 @@ def test_load_rejects_a_missing_file():
 def test_item_access_matches_get():
     cfg = Config()
     assert cfg["modes.start"] == cfg.get("modes.start")
+
+
+def test_the_config_path_the_app_defaults_to_exists():
+    """Guards against renaming the shipped config and leaving a dead default."""
+    import app
+
+    default = app.build_parser().parse_args([]).config
+    assert Path(default).exists(), default

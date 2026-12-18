@@ -10,20 +10,20 @@ Environment: Python 3.10, MediaPipe 1.5.0, OpenCV 5.1.0, NumPy 2.2.6, CPU only.
 
 ```
 $ python -m pytest
-169 passed
+170 passed
 ```
 
 | File | Tests | What it covers |
-|---|---|---|
-| `tests/test_landmarks.py` | 13 | landmark validation, joint angles, palm-size normalisation, finger states, thumb straightness, pinch distance |
-| `tests/test_gestures.py` | 40 | every gesture classified from its pose; the same under 5 rotations and 4 scales; fist not mistaken for a pinch; thresholds read from the config |
+|---|---|---|---|
+| `tests/test_landmarks.py` | 16 | landmark validation, joint angles, palm-size normalisation, finger states, thumb straightness, pinch distance |
+| `tests/test_gestures.py` | 75 | every gesture classified from its pose; the same under 5 rotations and 4 scales; fist not mistaken for a pinch; thresholds read from the config |
 | `tests/test_filters.py` | 10 | 1 euro smoothing converges and follows, hold timers, edge triggers and cooldowns |
 | `tests/test_pointer.py` | 8 | camera -> screen mapping, mirroring, margin, clamping, integer pixels |
-| `tests/test_engine.py` | 25 | the whole gesture map: cursor moves, one click per pinch, scroll direction, open-palm and fist hold times, draw mode strokes, undo, pause and resume, thumb-up command, two hands at once, losing the hand mid-stroke, keyboard shortcuts |
-| `tests/test_canvas.py` | 12 | strokes, undo, clear, limits, rendering, scaling screen points into a preview frame |
+| `tests/test_engine.py` | 24 | the whole gesture map: cursor moves, one click per pinch, scroll direction, open-palm and fist hold times, draw mode strokes, undo, pause and resume, thumb-up command, two hands at once, losing the hand mid-stroke, keyboard shortcuts |
+| `tests/test_canvas.py` | 11 | strokes, undo, clear, limits, rendering, scaling screen points into a preview frame |
 | `tests/test_actions.py` | 4 | the recording backend; drawing actions never reach the desktop; pyautogui stays a lazy import |
 | `tests/test_overlay.py` | 4 | the overlay renders in every mode and keeps the frame shape |
-| `tests/test_config.py` | 6 | defaults, partial overrides, missing file |
+| `tests/test_config.py` | 7 | defaults, partial overrides, missing file, and the config path the app defaults to |
 | `tests/test_synthetic.py` | 6 | synthetic hands are 21 points, scale correctly, the demo sequence covers both hands |
 | `tests/test_tracker.py` | 5 | the model loads, an empty frame returns no hands, timestamps stay monotonic, large frames are downscaled |
 

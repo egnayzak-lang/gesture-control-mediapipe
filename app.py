@@ -34,7 +34,7 @@ from gesture_control.sources import SyntheticSource, VideoFileSource, WebcamSour
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Control the computer with hand gestures (MediaPipe).")
-    parser.add_argument("--config", default=str(ROOT / "configs" / "default.yaml"), help="YAML config file")
+    parser.add_argument("--config", default=str(ROOT / "configs" / "config.yaml"), help="YAML config file")
     parser.add_argument("--source", choices=("webcam", "video", "synthetic"), default="webcam")
     parser.add_argument("--video", help="video file for --source video")
     parser.add_argument("--camera", type=int, help="camera index (overrides the config)")

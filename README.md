@@ -13,6 +13,10 @@ hand landmark model and OpenCV, with a thin desktop-control layer that uses
 landmark format the camera produces; the overlay, the mode machine, the ink and
 the action log are the real ones.*
 
+## Demo
+
+![Demo](reports/demo.gif)
+
 ## What was verified
 
 This was built on a headless Linux machine with no camera, so the honest split
@@ -20,7 +24,7 @@ matters more than usual:
 
 | check | result |
 |---|---|
-| Automated test suite (no camera, no display) | **169 passed** |
+| Automated test suite (no camera, no display) | **170 passed** |
 | Real photo through the real MediaPipe model, then this classifier | 1 hand, 21 landmarks on the right joints, **classified open palm** (score 0.96) |
 | Whole pipeline on a scripted sequence: frames -> engine -> actions -> overlay -> video | 268 frames, **69 cursor moves, 2 clicks, 16 scrolls, 1 key, 2 strokes with 1 undo**, `reports/demo.mp4` |
 | MediaPipe inference speed, CPU, 1280x720 | **16.9 ms per frame** (~59 fps of headroom) |
@@ -155,7 +159,7 @@ Everything below was run on a headless Linux machine with no camera.
 
 | Part | Status |
 |---|---|
-| Gesture classification on synthetic hands (every gesture, rotations, scales) | tested, 169 automated tests |
+| Gesture classification on synthetic hands (every gesture, rotations, scales) | tested, 170 automated tests |
 | The whole gesture map: modes, hold times, cooldowns, clicks, scroll, ink, undo, two hands | tested, driven by the engine tests |
 | MediaPipe model loading and detection on a real hand photo | tested: 21 landmarks, classified as open palm (`reports/real_photo_annotated.png`) |
 | The full pipeline end to end (frames -> engine -> actions -> overlay -> video) | tested on the scripted synthetic source, `reports/demo.mp4` |
@@ -166,7 +170,7 @@ Everything below was run on a headless Linux machine with no camera.
 | Accuracy on real hands across users, lighting and camera distance | **not measured** - one real photo only |
 
 `reports/evaluation.md` has the numbers, the method and the failure modes found
-along the way. The suite is 169 tests.
+along the way. The suite is 170 tests.
 
 ## Limitations
 

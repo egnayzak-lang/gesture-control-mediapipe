@@ -43,7 +43,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Classify the gesture in a still image.")
     parser.add_argument("--image", required=True)
     parser.add_argument("--out", help="write an annotated copy here")
-    parser.add_argument("--config", default=str(ROOT / "configs" / "default.yaml"))
+    parser.add_argument("--config", default=str(ROOT / "configs" / "config.yaml"))
     parser.add_argument("--model", default=str(ROOT / "models" / "hand_landmarker.task"))
     parser.add_argument("--pad", type=float, default=1.0, help="add margin around the image (1.8 works well)")
     parser.add_argument(
