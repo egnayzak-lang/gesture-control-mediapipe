@@ -1,0 +1,54 @@
+# Gesture control configuration.
+# Every value here can be overridden with --config path/to/other.yaml;
+# only the keys you include are overridden, the rest come from this file.
+
+camera:
+  index: 0            # webcam device index
+  width: 1280
+  height: 720
+  fps: 30
+
+tracker:
+  model: models/hand_landmarker.task
+  num_hands: 2
+  # Detection confidence is deliberately below the model default (0.5):
+  # a hand held sideways or seen from the back of the hand scores lower and
+  # would otherwise drop out mid-gesture.
+  min_hand_detection_confidence: 0.3
+  min_hand_presence_confidence: 0.3
+  min_tracking_confidence: 0.3
+  max_side: 1280       # frames larger than this are downscaled for inference
+  primary_hand: auto   # auto | right | left
+
+pointer:
+  margin: 0.15         # fraction of the camera frame ignored at each edge
+  mirror: true         # camera is a mirror, so flip x before mapping
+  smoothing: 0.6       # One Euro min cutoff in Hz; lower = smoother, more lag
+  smoothing_beta: 0.02 # One Euro speed coefficient; higher = less lag on fast moves
+
+gestures:
+  finger_extended_angle: 150    # degrees at the PIP joint
+  thumb_extended_angle: 160     # degrees at the thumb IP joint
+  pinch_ratio: 0.42             # thumb tip to index tip distance / palm size
+  thumb_up_min_offset: 0.30     # thumb tip height above the thumb MCP / palm size
+  open_palm_min_fingers: 4      # of index, middle, ring, pinky
+  hold_ms:
+    open_palm: 400
+    fist: 600
+    thumb_up: 500
+  cooldown_ms:
+    click: 350
+    undo: 400
+    command: 800
+    mode: 500
+  scroll:
+    deadzone: 0.012    # normalized hand travel before scrolling starts
+    gain: 400          # scroll wheel units per unit of normalized travel
+    max_step: 8        # clamp per emitted scroll event
+
+modes:
+  start: pointer       # pointer | draw
+
+commands:
+  # gesture -> key pressed once per held gesture
+  thumb_up: enter

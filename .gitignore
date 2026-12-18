@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Model weights (downloaded, not committed)
+models/*.task
+models/*.tflite
+
+# Recordings and local outputs
+out/
+*.avi
+*.mp4
+*.mov
+!reports/demo.mp4
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

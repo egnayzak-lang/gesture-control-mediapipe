@@ -1,0 +1,8 @@
+# Runtime dependencies.
+# Versions below are the ones this project was developed and tested with
+# (Python 3.10 on Linux). Newer patch releases should also work.
+mediapipe>=1.5.0,<2.0      # hand landmark model (tasks API)
+opencv-python>=4.9,<6.0    # camera capture, drawing, video writer
+numpy>=1.24,<3.0
+PyYAML>=6.0
+pyautogui>=0.9.54          # mouse/keyboard control (Windows, macOS, X11)
