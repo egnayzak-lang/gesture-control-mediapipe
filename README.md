@@ -177,8 +177,9 @@ along the way. The suite is 170 tests.
 - The landmark model is trained on hands seen palm-towards the camera. A fist
   photographed knuckles-first produces nonsense landmarks (measured: palm size
   0.05 against a hand spanning the frame), so hold the palm towards the camera.
-- Detection confidence matters: one real photo was only detected at 0.25 or
-  below, and at 0.10 not at all. The config ships 0.3 and can be lowered.
+- Input size matters more than the confidence threshold: the same photo was
+  missed at confidence 0.3 when fed at 3071 px and found at every confidence
+  from 0.05 to 0.5 once capped at 1280 px, which is what the app does.
 - Static poses only. There are no swipe or motion gestures, so a gesture never
   depends on speed.
 - Right click, drag-and-drop and multi-monitor mapping are not mapped.
